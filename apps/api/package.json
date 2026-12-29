@@ -4,7 +4,7 @@
   "private": true,
   "description": "NestJS modular-monolith API",
   "scripts": {
-    "build": "nest build",
+    "build": "pnpm --filter @msp/shared build && nest build",
     "dev": "nest start --watch",
     "start": "node dist/main.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
