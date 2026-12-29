@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LK CNI - D1 wireframes (low fidelity)</title>
+    <style>
+      /* Wireframe-only styling: grayscale boxes. Not a visual design decision (that is D2). */
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font:
+          14px/1.4 system-ui,
+          sans-serif;
+        margin: 0;
+        padding: 16px;
+        background: #f2f2f2;
+        color: #222;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0 0 4px;
+      }
+      h2 {
+        font-size: 17px;
+        margin: 0 0 4px;
+      }
+      h3 {
+        font-size: 13px;
+        margin: 0 0 6px;
+        text-transform: uppercase;
+        color: #555;
+      }
+      nav a {
+        margin-right: 10px;
+      }
+      section.screen {
+        background: #fff;
+        border: 1px solid #bbb;
+        padding: 14px;
+        margin: 18px 0;
+      }
+      .note {
+        color: #444;
+        font-size: 13px;
+        margin: 2px 0 10px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: flex-start;
+      }
+      .m {
+        width: 340px;
+        border: 2px solid #444;
+        border-radius: 10px;
+        padding: 8px;
+        background: #fafafa;
+      }
+      .d {
+        width: 920px;
+        max-width: 100%;
+        border: 2px solid #444;
+        padding: 8px;
+        background: #fafafa;
+      }
+      .cap {
+        font-size: 12px;
+        color: #666;
+        margin: 0 0 4px;
+      }
+      .hdr {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid #888;
+        padding: 6px;
+        margin-bottom: 6px;
+        background: #e8e8e8;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .hdr .nav {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .box {
+        border: 1px solid #888;
+        padding: 8px;
+        margin: 6px 0;
+        background: #fff;
+      }
+      .box.gray {
+        background: #eee;
+      }
+      .box.dash {
+        border-style: dashed;
+      }
+      .img {
+        border: 1px dashed #888;
+        background: repeating-linear-gradient(
+          45deg,
+          #f4f4f4,
+          #f4f4f4 6px,
+          #eaeaea 6px,
+          #eaeaea 12px
+        );
+        text-align: center;
+        padding: 18px 6px;
+        color: #666;
+        font-size: 12px;
+      }
+      .btn {
+        display: inline-block;
+        border: 2px solid #333;
+        padding: 8px 12px;
+        margin: 4px 4px 4px 0;
+        background: #ddd;
+        font-weight: 600;
+        text-align: center;
+      }
+      .btn.sec {
+        background: #fff;
+        font-weight: 400;
+      }
+      .btn.off {
+        border-style: dashed;
+        color: #777;
+        background: #f4f4f4;
+      }
+      .btn.full {
+        display: block;
+        margin-right: 0;
+      }
+      .field {
+        border: 1px solid #666;
+        background: #fff;
+        padding: 8px;
+        margin: 2px 0 8px;
+        color: #666;
+        min-height: 34px;
+      }
+      .lbl {
+        font-weight: 600;
+        display: block;
+      }
+      .help {
+        font-size: 12px;
+        color: #555;
+      }
+      .tag {
+        display: inline-block;
+        border: 1px solid #555;
+        padding: 1px 6px;
+        font-size: 12px;
+        background: #fff;
+      }
+      .tag.warn {
+        border-style: dashed;
+      }
+      .ph {
+        background: #ffe9a8;
+        padding: 0 3px;
+      } /* placeholder content marker */
+      .err {
+        border: 2px solid #333;
+        background: #fff;
+        padding: 6px;
+        margin: 6px 0;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .grid3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+      }
+      .grid5 {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 8px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 13px;
+        background: #fff;
+      }
+      th,
+      td {
+        border: 1px solid #888;
+        padding: 4px 6px;
+        text-align: left;
+      }
+      ul {
+        margin: 4px 0;
+        padding-left: 18px;
+      }
+      ol.hist {
+        margin: 4px 0;
+        padding-left: 18px;
+      }
+      .legend {
+        background: #fff;
+        border: 1px solid #bbb;
+        padding: 10px;
+        margin: 10px 0;
+      }
+      .foot {
+        border-top: 1px solid #888;
+        margin-top: 8px;
+        padding-top: 6px;
+        font-size: 12px;
+        color: #444;
+      }
+      .small {
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>LK CNI - Wireframes D1 (basse fidélité / low fidelity)</h1>
+    <p class="note">
+      Mobile first, then desktop. FR primary, EN where useful. Grayscale boxes only: no palette, no
+      typography, no visual decisions (those are D2). Source of facts:
+      <code>docs/decisions.md</code> sections 1, 8, 9, 11, 13.
+    </p>
+
+    <div class="legend">
+      <strong>Légende / Legend</strong><br />
+      <span class="ph">Texte surligné</span> = <strong>placeholder</strong> (not a business fact; to
+      be supplied by the owner or replaced). Plain text = real content from the Strategic Plan or
+      interface wording. <span class="tag warn">Sous réserve d'autorisation</span> = service not yet
+      available. <span class="img">image optionnelle / optional image</span> = optional, never
+      needed to understand the page. <br />Screens:
+      <nav style="display: inline">
+        <a href="#w1">W1 Accueil</a><a href="#w2">W2 Services</a
+        ><a href="#w3">W3 Département et service</a><a href="#w4">W4 Contact</a
+        ><a href="#w5">W5 Connexion / Inscription / OTP</a><a href="#w6">W6 Demande</a
+        ><a href="#w7">W7 Mes demandes</a><a href="#w8">W8 Boîte de réception (staff)</a
+        ><a href="#w9">W9 Détail demande (staff)</a>
+      </nav>
+    </div>
+
+    <!-- ============ W1 HOME ============ -->
+    <section class="screen" id="w1">
+      <h2>W1. Accueil / Home</h2>
+      <p class="note">
+        Goal: say what LK CNI is, let the visitor reach the right department in 1 to 2 taps, show
+        two locations. No hero video, optional image only. Tagline stays in English in both
+        languages (working default). The "Who we serve" block can be removed or expanded (open
+        question).
+      </p>
+      <div class="row">
+        <div class="m">
+          <p class="cap">Mobile 360</p>
+          <div class="hdr">
+            <strong>LK CNI</strong> <span>FR | EN</span> <span class="btn sec">☰</span>
+          </div>
+          <div class="box">
+            <strong>LK CONGO NEXUS INTERNATIONAL</strong>
+            <p style="margin: 4px 0"><em>Connecter les opportunités, livrer l’excellence</em></p>
+            <p style="margin: 4px 0">
+              Prestataire de solutions intégrées en gestion, commerce, services techniques et
+              accompagnement des entreprises.
+            </p>
+            <span class="btn">Demander un service</span
+            ><span class="btn sec">Voir les services</span>
+            <div class="img">image optionnelle</div>
+          </div>
+          <div class="box">
+            <h3>Nos 10 départements</h3>
+            <ul class="small">
+              <li>01 Administration et gestion des installations</li>
+              <li>02 Construction et gestion immobilière</li>
+              <li>03 Services mécaniques et automobiles</li>
+              <li>04 Consultance et développement des affaires</li>
+              <li>05 Commerce général et approvisionnement</li>
+              <li>06 Transport et logistique</li>
+              <li>07 Accueil et restauration</li>
+              <li>08 Informatique et solutions numériques</li>
+              <li>09 Paie et coordination des règlements</li>
+              <li>10 Agence commerciale et représentation</li>
+            </ul>
+            <a href="#w2">Voir tous les services</a>
+          </div>
+          <div class="box">
+            <h3>Qui nous servons / Who we serve</h3>
+            <p class="small">
+              Entreprises minières et sous-traitants · ONG nationales et internationales ·
+              Institutions publiques et privées · Construction et génie civil · Transport et
+              logistique · Entreprises commerciales et industrielles · Hôtels et restaurants ·
+              Propriétaires et investisseurs · Particuliers et professionnels
+            </p>
+          </div>
+          <div class="box">
+            <h3>Nos implantations</h3>
+            <div class="box gray">
+              Lubumbashi, Haut-Katanga<br /><span class="tag">Siège social / Head office</span>
+            </div>
+            <div class="box gray">Bunia, Ituri<br /><span class="tag">Agence / Agency</span></div>
+            <a href="#w4">Contact</a>
+          </div>
+          <div class="foot">
+            LK CONGO NEXUS INTERNATIONAL SARL · Confidentialité · Conditions · Cookies<br /><span
+              class="ph"
+              >[mentions légales - à fournir]</span
+            >
+          </div>
+        </div>
+        <div class="d">
+          <p class="cap">Desktop 1280</p>
+          <div class="hdr">
+            <strong>LK CNI</strong
+            ><span class="nav"
+              ><span>Services</span><span>À propos</span><span>Actualités</span
+              ><span>Contact</span></span
+            ><span
+              >FR | EN · Connexion ·
+              <span class="btn" style="margin: 0">Demander un service</span></span
+            >
+          </div>
+          <div class="grid2">
+            <div class="box">
+              <strong>LK CONGO NEXUS INTERNATIONAL</strong>
+              <p><em>Connecter les opportunités, livrer l’excellence</em></p>
+              <p>
+                Prestataire de solutions intégrées en gestion, commerce, services techniques et
+                accompagnement des entreprises.
+              </p>
+              <span class="btn">Demander un service</span
+              ><span class="btn sec">Voir les services</span>
+            </div>
+            <div class="img">image optionnelle</div>
+          </div>
+          <div class="box">
+            <h3>Nos 10 départements</h3>
+            <div class="grid5 small">
+              <div class="box gray">01 Administration et gestion des installations</div>
+              <div class="box gray">02 Construction et gestion immobilière</div>
+              <div class="box gray">03 Services mécaniques et automobiles</div>
+              <div class="box gray">04 Consultance et développement des affaires</div>
+              <div class="box gray">05 Commerce général et approvisionnement</div>
+              <div class="box gray">06 Transport et logistique</div>
+              <div class="box gray">07 Accueil et restauration</div>
+              <div class="box gray">08 Informatique et solutions numériques</div>
+              <div class="box gray">09 Paie et coordination des règlements</div>
+              <div class="box gray">10 Agence commerciale et représentation</div>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="box">
+              <h3>Qui nous servons / Who we serve</h3>
+              <p class="small">Same nine segments as mobile, as a two-column list.</p>
+            </div>
+            <div class="box">
+              <h3>Nos implantations</h3>
+              <div class="grid2">
+                <div class="box gray">Lubumbashi<br /><span class="tag">Siège social</span></div>
+                <div class="box gray">Bunia<br /><span class="tag">Agence</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="foot">
+            Footer: company name, tagline, two locations, legal links,
+            <span class="ph">[mentions légales - à fournir]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ W2 SERVICES ============ -->
+    <section class="screen" id="w2">
+      <h2>W2. Liste des services / Services list</h2>
+      <p class="note">
+        10 departments, 29 services. Mobile: accordion, one department open at a time. The guarding
+        service is visible with a "subject to authorization" tag. Money transfer is not listed.
+        Department 09 is described only as administrative assistance and coordination.
+      </p>
+      <div class="row">
+        <div class="m">
+          <p class="cap">Mobile 360</p>
+          <div class="hdr">
+            <strong>LK CNI</strong> <span>FR | EN</span> <span class="btn sec">☰</span>
+          </div>
+          <h3>Services · 10 départements</h3>
+          <div class="box">
+            <strong>▼ 01 Administration et gestion des installations</strong>
+            <span class="small">(5)</span>
+            <ul class="small">
+              <li>Intendance générale</li>
+              <li>Gestion et organisation administrative, secrétariat</li>
+              <li>Bureautique</li>
+              <li>Nettoyage général et entretien des bâtiments</li>
+              <li>
+                Gardiennage et surveillance des biens
+                <span class="tag warn">Sous réserve d'autorisation, pas encore disponible</span>
+              </li>
+            </ul>
+          </div>
+          <div class="box">
+            ▶ 02 Construction et gestion immobilière <span class="small">(3)</span>
+          </div>
+          <div class="box">
+            ▶ 03 Services mécaniques et automobiles <span class="small">(3)</span>
+          </div>
+          <div class="box">
+            ▶ 04 Consultance et développement des affaires <span class="small">(4)</span>
+          </div>
+          <div class="box">
+            ▶ 05 Commerce général et approvisionnement <span class="small">(2)</span>
+          </div>
+          <div class="box">▶ 06 Transport et logistique <span class="small">(3)</span></div>
+          <div class="box">▶ 07 Accueil et restauration <span class="small">(2)</span></div>
+          <div class="box">
+            ▶ 08 Informatique et solutions numériques <span class="small">(3)</span>
+          </div>
+          <div class="box">
+            ▶ 09 Paie et coordination des règlements <span class="small">(2)</span>
+          </div>
+          <div class="box">
+            ▶ 10 Agence commerciale et représentation <span class="small">(2)</span>
+          </div>
+          <p class="help">Chaque service mène à sa page, avec "Demander ce service".</p>
+        </div>
+        <div class="d">
+          <p class="cap">Desktop 1280</p>
+          <div class="hdr">
+            <strong>LK CNI</strong
+            ><span class="nav"
+              ><span>Services</span><span>À propos</span><span>Actualités</span
+              ><span>Contact</span></span
+            ><span
+              >FR | EN · Connexion ·
+              <span class="btn" style="margin: 0">Demander un service</span></span
+            >
+          </div>
+          <h3>Services · 10 départements · 29 services</h3>
+          <div class="grid2">
+            <div class="box">
+              <strong>01 Administration et gestion des installations</strong>
+              <ul class="small">
+                <li>Intendance générale</li>
+                <li>Gestion et organisation administrative, secrétariat</li>
+                <li>Bureautique</li>
+                <li>Nettoyage général et entretien des bâtiments</li>
+                <li>
+                  Gardiennage et surveillance des biens
+                  <span class="tag warn">Sous réserve d'autorisation</span>
+                </li>
+              </ul>
+            </div>
+            <div class="box">
+              <strong>02 Construction et gestion immobilière</strong>
+              <ul class="small">
+                <li>Gestion et suivi de projets de construction et de rénovation</li>
+                <li>Gestion, entretien et location de propriétés</li>
+                <li>Assistance et conseil immobilier et construction</li>
+              </ul>
+            </div>
+            <div class="box">
+              <strong>03 Services mécaniques et automobiles</strong>
+              <ul class="small">
+                <li>3 services</li>
+              </ul>
+            </div>
+            <div class="box">
+              <strong>04 Consultance et développement des affaires</strong>
+              <ul class="small">
+                <li>4 services</li>
+              </ul>
+            </div>
+            <div class="box">
+              <strong>09 Paie et coordination des règlements</strong>
+              <p class="small">
+                Assistance administrative et coordination.
+                <span class="ph">[texte final à valider avec le conseiller juridique]</span>
+              </p>
+              <ul class="small">
+                <li>Assistance administrative à la gestion de la paie</li>
+                <li>
+                  Coordination administrative des règlements de fournisseurs, partenaires et
+                  prestataires éloignés
+                </li>
+              </ul>
+            </div>
+            <div class="box gray">Départements 05, 06, 07, 08, 10: même structure (cartes)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ W3 DEPARTMENT + SERVICE ============ -->
+    <section class="screen" id="w3">
+      <h2>W3. Page département et page service / Department and service detail</h2>
+      <p class="note">
+        Three mobile frames: department page, service detail (available), service detail (subject to
+        authorization). One desktop frame for the service detail. Descriptions are placeholders: the
+        Strategic Plan gives service names, not marketing descriptions.
+      </p>
+      <div class="row">
+        <div class="m">
+          <p class="cap">3a. Department page, mobile</p>
+          <div class="hdr">
+            <strong>LK CNI</strong> <span>FR | EN</span> <span class="btn sec">☰</span>
+          </div>
+          <p class="small">Services › 06 Transport et logistique</p>
+          <h3>06 Transport et logistique</h3>
+          <p class="ph small">[Description du département - à rédiger / à valider]</p>
+          <div class="box">Transport de personnes et de biens <span class="small">→</span></div>
+          <div class="box">Logistique, manutention et entreposage <span class="small">→</span></div>
+          <div class="box">
+            Location de véhicules, matériels et équipements <span class="small">→</span>
+          </div>
+        </div>
+        <div class="m">
+          <p class="cap">3b. Service detail (available), mobile</p>
+          <div class="hdr">
+            <strong>LK CNI</strong> <span>FR | EN</span> <span class="btn sec">☰</span>
+          </div>
+          <p class="small">
+            Services › Transport et logistique › Transport de personnes et de biens
+          </p>
+          <h3>Transport de personnes et de biens</h3>
+          <p class="small">Département 06 · Disponible</p>
+          <p class="ph small">[Description du service - à rédiger]</p>
+          <p class="small">
+            <strong>Comment ça marche :</strong> 1. Connexion · 2. Demande · 3. Suivi dans Mes
+            demandes
+          </p>
+          <span class="btn full">Demander ce service</span>
+          <p class="help">Une connexion est nécessaire pour envoyer la demande.</p>
+          <p class="small">Services liés : Logistique, manutention et entreposage</p>
+        </div>
+        <div class="m">
+          <p class="cap">3c. Service detail (regulated), mobile</p>
+          <div class="hdr">
+            <strong>LK CNI</strong> <span>FR | EN</span> <span class="btn sec">☰</span>
+          </div>
+          <p class="small">Services › Administration et gestion des installations › Gardiennage</p>
+          <h3>Gardiennage et surveillance des biens</h3>
+          <p><span class="tag warn">Sous réserve d'autorisation, pas encore disponible</span></p>
+          <div class="box dash">
+            Cette activité ne peut être exercée qu'après obtention des autorisations requises. Elle
+            n'est pas encore proposée.
+          </div>
+          <span class="btn off full">Demande indisponible</span>
+          <p class="small">Une question ? <a href="#w4">Nous contacter</a></p>
+          <p class="help">EN: Subject to required authorizations; not yet available.</p>
+        </div>
+      </div>
+      <div class="row" style="margin-top: 12px">
+        <div class="d">
+          <p class="cap">3b. Service detail, desktop 1280</p>
+          <div class="hdr">
+            <strong>LK CNI</strong
+            ><span class="nav"
+              ><span>Services</span><span>À propos</span><span>Actualités</span
+              ><span>Contact</span></span
+            ><span>FR | EN · Connexion</span>
+          </div>
+          <p class="small">
+            Services › Transport et logistique › Transport de personnes et de biens
+          </p>
+          <div class="split">
+            <div>
+              <div class="box">
+                <strong>Dans ce département</strong>
+                <ul class="small">
+                  <li><strong>Transport de personnes et de biens</strong></li>
+                  <li>Logistique, manutention et entreposage</li>
+                  <li>Location de véhicules, matériels et équipements</li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <h3>Transport de personnes et de biens</h3>
+              <p class="small">Département 06 · Disponible</p>
+              <p class="ph small">[Description du service - à rédiger]</p>
+              <div class="box gray">
+                <span class="btn">Demander ce service</span>
+                <span class="small">Une connexion est nécessaire.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ W4 CONTACT ============ -->
+    <section class="screen" id="w4">
+      <h2>W4. Contact avec deux implantations / Contact with two locations</h2>
+      <p class="note">
+        Two location cards of equal weight, labelled head office and agency (document wording, easy
+        to change). Cards come from a list, so a third can be added. All contact values are
+        placeholders. Map is an external link, not an embed. Only channels someone monitors are
+        shown.
+      </p>
+      <div class="row">
+        <div class="m">
+          <p class="cap">Mobile 360</p>
+          <div class="hdr">
+            <strong>LK CNI</strong> <span>FR | EN</span> <span class="btn sec">☰</span>
+          </div>
+          <h3>Contact</h3>
+          <div class="box">
+            <strong>Lubumbashi</strong> <span class="tag">Siège social / Head office</span
+            ><br /><span class="small">Haut-Katanga</span>
+            <p class="small ph">
+              Adresse : [à fournir]<br />Téléphone : [à fournir]<br />Horaires : [à fournir]
+            </p>
+            <span class="btn sec"
+              >Voir sur la carte ↗ <span class="ph">[lien à fournir]</span></span
+            >
+          </div>
+          <div class="box">
+            <strong>Bunia</strong> <span class="tag">Agence / Agency</span><br /><span class="small"
+              >Ituri</span
+            >
+            <p class="small ph">
+              Adresse : [à fournir]<br />Téléphone : [à fournir]<br />Horaires : [à fournir]
+            </p>
+            <span class="btn sec"
+              >Voir sur la carte ↗ <span class="ph">[lien à fournir]</span></span
+            >
+          </div>
+          <div class="box">
+            <strong>Autres canaux</strong>
+            <p class="small ph">
+              E-mail : [à fournir]<br />WhatsApp : [à fournir] (si suivi)<br />Telegram, Signal : [à
+              décider par le propriétaire]
+            </p>
+          </div>
+          <div class="box">
+            <strong>Écrivez-nous</strong> <span class="lbl">Nom</span>
+            <div class="field"></div>
+            <span class="lbl">E-mail ou téléphone</span>
+            <div class="field"></div>
+            <span class="lbl">Message</span>
+            <div class="field" style="min-height: 70px"></div>
+            <span class="btn full">Envoyer</span>
+            <div class="err small">
+              Échec : message non envoyé, votre texte est conservé. <u>Réessayer</u>
+            </div>
+          </div>
+          <p class="help">
+            Pour une demande de service,
+            <a href="#w6">connectez-vous et utilisez le formulaire de demande</a>.
+          </p>
+        </div>
+        <div class="d">
+          <p class="cap">Desktop 1280</p>
+          <div class="hdr">
+            <strong>LK CNI</strong
+            ><span class="nav"
+              ><span>Services</span><span>À propos</span><span>Actualités</span
+              ><span>Contact</span></span
+            ><span>FR | EN · Connexion</span>
+          </div>
+          <h3>Contact</h3>
+          <div class="grid2">
+            <div class="box">
+              <strong>Lubumbashi</strong> <span class="tag">Siège social</span>
+              <p class="small ph">Adresse, téléphone, horaires, carte : [à fournir]</p>
+            </div>
+            <div class="box">
+              <strong>Bunia</strong> <span class="tag">Agence</span>
+              <p class="small ph">Adresse, téléphone, horaires, carte : [à fournir]</p>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="box">
+              <strong>Autres canaux</strong>
+              <p class="small ph">E-mail, WhatsApp : [à fournir]</p>
+            </div>
+            <div class="box">
+              <strong>Écrivez-nous</strong>
+              <p class="small">Nom · E-mail ou téléphone · Message · Envoyer</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ W5 AUTH ============ -->
+    <section class="screen" id="w5">
+      <h2>W5. Connexion, inscription, code OTP / Login, register, OTP</h2>
+      <p class="note">
+        Two methods: e-mail + password, or phone code (SMS or WhatsApp; primary channel Open). A
+        visitor sent here from a service page returns to the request form after login. Phone-only
+        accounts may have no e-mail. Messages never reveal which of e-mail or password was wrong.
+        Consent checkbox only if the legal advisor requires it (Open).
+      </p>
+      <div class="row">
+        <div class="m">
+          <p class="cap">5a. Login, e-mail, mobile</p>
+          <div class="hdr"><strong>LK CNI</strong> <span>FR | EN</span></div>
+          <p class="small">
+            Connexion requise pour envoyer une demande. Votre demande est conservée.
+          </p>
+          <p><span class="tag">Connexion</span> <span class="tag">Inscription</span></p>
+          <p><span class="tag">● E-mail</span> <span class="tag">○ Téléphone</span></p>
+          <span class="lbl">E-mail</span>
+          <div class="field"></div>
+          <span class="lbl">Mot de passe</span>
+          <div class="field"></div>
+          <span class="btn full">Se connecter</span>
+          <p class="small"><u>Mot de passe oublié ?</u></p>
+          <div class="err small">E-mail ou mot de passe incorrect.</div>
+        </div>
+        <div class="m">
+          <p class="cap">5b. Login, phone code, mobile</p>
+          <div class="hdr"><strong>LK CNI</strong> <span>FR | EN</span></div>
+          <p><span class="tag">○ E-mail</span> <span class="tag">● Téléphone</span></p>
+          <span class="lbl">Numéro de téléphone (avec indicatif pays)</span>
+          <div class="field"></div>
+          <span class="btn full">Recevoir le code</span>
+          <hr />
+          <span class="lbl">Code reçu (6 chiffres)</span>
+          <div class="field"></div>
+          <span class="btn full">Valider</span>
+          <p class="small">
+            Renvoyer le code dans <span class="ph">[délai]</span> s · <u>Utiliser l'e-mail</u>
+          </p>
+          <div class="err small">
+            Code incorrect ou expiré. Trop de tentatives : réessayez plus tard.
+          </div>
+        </div>
+        <div class="m">
+          <p class="cap">5c. Register, mobile</p>
+          <div class="hdr"><strong>LK CNI</strong> <span>FR | EN</span></div>
+          <p><span class="tag">Connexion</span> <span class="tag">● Inscription</span></p>
+          <span class="lbl">Nom complet</span>
+          <div class="field"></div>
+          <span class="lbl">Téléphone</span>
+          <div class="field"></div>
+          <span class="lbl"
+            >E-mail <span class="help">(optionnel si inscription par téléphone)</span></span
+          >
+          <div class="field"></div>
+          <span class="lbl">Mot de passe (si e-mail)</span>
+          <div class="field"></div>
+          <p class="small ph">
+            [Case de consentement : seulement si le conseiller juridique l'exige]
+          </p>
+          <span class="btn full">Créer mon compte</span>
+          <p class="small">
+            Un e-mail de vérification sera envoyé. En continuant, vous acceptez les
+            <u>conditions</u> et la <u>confidentialité</u>
+            <span class="ph">[textes à fournir]</span>.
+          </p>
+        </div>
+      </div>
+      <div class="row" style="margin-top: 12px">
+        <div class="d">
+          <p class="cap">Desktop 1280 (centered narrow card)</p>
+          <div class="hdr"><strong>LK CNI</strong><span>FR | EN</span></div>
+          <div style="max-width: 420px; margin: 0 auto" class="box">
+            Same content as 5a, 5b and 5c in one centered card with tabs Connexion / Inscription and
+            the E-mail / Téléphone switch. Error and resend messages appear under the field.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ W6 REQUEST FORM ============ -->
+    <section class="screen" id="w6">
+      <h2>W6. Formulaire de demande et confirmation / Request form and confirmation</h2>
+      <p class="note">
+        One screen on mobile with sections, sticky submit button, and a review step. Organization
+        name appears only when the client type is organization. Draft saved on the device. Fields:
+        name, phone and email prefilled; service prefilled from the service page; client type,
+        organization name, preferred location (Lubumbashi, Bunia, no preference; default no
+        preference), location of the need, detailed need, urgency (default Normale), optional
+        attachment, optional preferred contact channel.
+      </p>
+      <div class="row">
+        <div class="m">
+          <p class="cap">6a. Form, mobile</p>
+          <div class="hdr">
+            <strong>LK CNI</strong> <span>FR | EN</span> <span class="btn sec">☰</span>
+          </div>
+          <h3>Demande de service</h3>
+          <p class="help">Brouillon enregistré sur cet appareil.</p>
+          <span class="lbl">Service</span>
+          <div class="field">Transport de personnes et de biens ▾</div>
+          <span class="lbl">Vous êtes</span>
+          <div class="field">( ) Une organisation &nbsp; ( ) Un particulier</div>
+          <span class="lbl">Nom de l'organisation <span class="help">(si organisation)</span></span>
+          <div class="field"></div>
+          <span class="lbl">Implantation préférée</span>
+          <div class="field">( ) Lubumbashi &nbsp; ( ) Bunia &nbsp; (●) Pas de préférence</div>
+          <span class="lbl">Lieu de la demande (ville ou zone, pays)</span>
+          <div class="field"></div>
+          <span class="lbl">Votre besoin en détail</span>
+          <div class="field" style="min-height: 90px"></div>
+          <span class="lbl">Urgence</span>
+          <div class="field">(●) Normale &nbsp; ( ) Élevée &nbsp; ( ) Urgente</div>
+          <span class="lbl">Pièce jointe (optionnel)</span>
+          <div class="field">Choisir un fichier</div>
+          <span class="lbl">Contact préféré (optionnel)</span>
+          <div class="field">Téléphone / WhatsApp / E-mail</div>
+          <hr />
+          <span class="lbl">Vos coordonnées</span>
+          <div class="box gray small">
+            Nom, téléphone, e-mail : préremplis depuis le compte, modifiables
+          </div>
+          <div class="err small">
+            2 erreurs : « Nom de l'organisation » et « Votre besoin » sont requis.
+          </div>
+          <span class="btn full">Vérifier et envoyer</span>
+        </div>
+        <div class="m">
+          <p class="cap">6b. Review and states, mobile</p>
+          <div class="hdr">
+            <strong>LK CNI</strong> <span>FR | EN</span> <span class="btn sec">☰</span>
+          </div>
+          <h3>Vérifier votre demande</h3>
+          <div class="box small">
+            Service · Type de client · Organisation · Implantation · Lieu · Besoin · Urgence
+          </div>
+          <span class="btn sec">Modifier</span><span class="btn">Envoyer</span>
+          <div class="err small"><strong>Envoi en cours…</strong> Ne fermez pas la page.</div>
+          <div class="err small">
+            <strong>Envoi impossible.</strong> Votre texte est conservé. <u>Réessayer</u> (pas de
+            doublon).
+          </div>
+          <div class="err small"><strong>Pas de connexion.</strong> Le brouillon est conservé.</div>
+        </div>
+        <div class="m">
+          <p class="cap">6c. Confirmation, mobile</p>
+          <div class="hdr">
+            <strong>LK CNI</strong> <span>FR | EN</span> <span class="btn sec">☰</span>
+          </div>
+          <h3>Demande envoyée</h3>
+          <div class="box">
+            Référence : <span class="ph">[numéro généré]</span><br /><span class="small"
+              >Statut : Soumise · <span class="ph">[date]</span></span
+            >
+          </div>
+          <p class="small">
+            Nous allons examiner votre demande. Vous pouvez suivre son état dans Mes demandes.
+            <span class="ph">[délai de réponse : non promis, à définir par le propriétaire]</span>
+          </p>
+          <span class="btn full">Voir mes demandes</span>
+          <span class="btn sec full">Retour aux services</span>
+        </div>
+      </div>
+      <div class="row" style="margin-top: 12px">
+        <div class="d">
+          <p class="cap">Desktop 1280</p>
+          <div class="hdr">
+            <strong>LK CNI</strong
+            ><span class="nav"
+              ><span>Mes demandes</span><span>Nouvelle demande</span><span>Mon compte</span></span
+            ><span>FR | EN · Déconnexion</span>
+          </div>
+          <div class="split">
+            <div class="box">
+              <strong>Résumé</strong>
+              <p class="small">
+                Service choisi, aide courte, "Brouillon enregistré". Stays visible while scrolling.
+              </p>
+            </div>
+            <div class="box">
+              <strong>Formulaire</strong>
+              <div class="grid2">
+                <div>
+                  Service
+                  <div class="field"></div>
+                </div>
+                <div>
+                  Vous êtes (organisation / particulier)
+                  <div class="field"></div>
+                </div>
+                <div>
+                  Nom de l'organisation
+                  <div class="field"></div>
+                </div>
+                <div>
+                  Implantation préférée
+                  <div class="field"></div>
+                </div>
+                <div>
+                  Lieu
+                  <div class="field"></div>
+                </div>
+                <div>
+                  Urgence
+                  <div class="field"></div>
+                </div>
+              </div>
+              Besoin en détail
+              <div class="field" style="min-height: 70px"></div>
+              Pièce jointe (optionnel) · Contact préféré (optionnel)
+              <br /><span class="btn">Vérifier et envoyer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ W7 MY REQUESTS ============ -->
+    <section class="screen" id="w7">
+      <h2>W7. Mes demandes / My requests</h2>
+      <p class="note">
+        List, empty state, and detail with append-only history. Status always has a text label.
+        Reply and cancel rules are Open; shown as optional. Example data below is placeholder.
+      </p>
+      <div class="row">
+        <div class="m">
+          <p class="cap">7a. List, mobile</p>
+          <div class="hdr">
+            <strong>LK CNI</strong> <span>FR | EN</span> <span class="btn sec">☰</span>
+          </div>
+          <h3>Mes demandes</h3>
+          <div class="box">
+            <span class="ph">[REF-0001]</span> · Transport de personnes et de biens<br /><span
+              class="tag"
+              >En cours d'examen</span
+            >
+            <span class="small ph">[date]</span> <span class="small">→</span>
+          </div>
+          <div class="box">
+            <span class="ph">[REF-0002]</span> · Maintenance informatique et support technique<br /><span
+              class="tag"
+              >En attente du client</span
+            >
+            <span class="small ph">[date]</span> <span class="small">→</span>
+          </div>
+          <div class="box">
+            <span class="ph">[REF-0003]</span> · Service traiteur<br /><span class="tag"
+              >Terminée</span
+            >
+            <span class="small ph">[date]</span> <span class="small">→</span>
+          </div>
+          <span class="btn full">Nouvelle demande</span>
+        </div>
+        <div class="m">
+          <p class="cap">7b. Empty and error states, mobile</p>
+          <div class="hdr">
+            <strong>LK CNI</strong> <span>FR | EN</span> <span class="btn sec">☰</span>
+          </div>
+          <h3>Mes demandes</h3>
+          <div class="box dash">
+            Vous n'avez pas encore de demande.<br /><span class="btn">Voir les services</span>
+          </div>
+          <div class="box dash">Chargement…</div>
+          <div class="err small">Impossible de charger vos demandes. <u>Réessayer</u></div>
+        </div>
+        <div class="m">
+          <p class="cap">7c. Detail, mobile</p>
+          <div class="hdr">
+            <strong>LK CNI</strong> <span>FR | EN</span> <span class="btn sec">☰</span>
+          </div>
+          <p class="small">‹ Mes demandes</p>
+          <h3><span class="ph">[REF-0002]</span> Maintenance informatique</h3>
+          <p><span class="tag">En attente du client</span></p>
+          <div class="box small">
+            Type : Organisation · <span class="ph">[nom]</span><br />Implantation préférée : Pas de
+            préférence<br />Urgence : Normale<br />Besoin : <span class="ph">[texte saisi]</span>
+          </div>
+          <div class="box">
+            <strong>Le personnel attend votre réponse</strong>
+            <div class="field" style="min-height: 50px"></div>
+            <span class="btn">Répondre</span>
+          </div>
+          <h3>Historique</h3>
+          <ol class="hist small">
+            <li>Soumise · <span class="ph">[date]</span></li>
+            <li>En cours d'examen · <span class="ph">[date]</span></li>
+            <li>En attente du client + message · <span class="ph">[date]</span></li>
+          </ol>
+          <span class="btn sec">Annuler la demande</span>
+        </div>
+      </div>
+      <div class="row" style="margin-top: 12px">
+        <div class="d">
+          <p class="cap">Desktop 1280 (list and detail side by side)</p>
+          <div class="hdr">
+            <strong>LK CNI</strong
+            ><span class="nav"
+              ><span>Mes demandes</span><span>Nouvelle demande</span><span>Mon compte</span></span
+            ><span>FR | EN · Déconnexion</span>
+          </div>
+          <div class="split">
+            <div class="box">Liste (7a)</div>
+            <div class="box">Détail (7c) : informations, réponse, historique</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ W8 STAFF INBOX ============ -->
+    <section class="screen" id="w8">
+      <h2>W8. Staff : boîte de réception / Staff inbox</h2>
+      <p class="note">
+        Filters: status, department, urgency, location (preferred location). Urgent and high first.
+        Counts per status. Staff see all requests in this design (visibility is Open). Data is
+        placeholder.
+      </p>
+      <div class="row">
+        <div class="m">
+          <p class="cap">Mobile 360</p>
+          <div class="hdr"><strong>Staff · LK CNI</strong> <span class="btn sec">☰</span></div>
+          <h3>Boîte de réception</h3>
+          <div class="box gray small">
+            Filtres ▾ : Statut · Département · Urgence · Implantation · Recherche
+          </div>
+          <div class="box">
+            <span class="tag">Urgente</span> <span class="tag">Soumise</span><br /><span class="ph"
+              >[REF-0007]</span
+            >
+            · Transport de personnes et de biens<br /><span class="small"
+              >Organisation <span class="ph">[nom]</span> · Lubumbashi ·
+              <span class="ph">[date]</span> · Non assignée</span
+            >
+          </div>
+          <div class="box">
+            <span class="tag">Élevée</span> <span class="tag">En cours d'examen</span><br /><span
+              class="ph"
+              >[REF-0005]</span
+            >
+            · Gestion de propriétés<br /><span class="small"
+              >Particulier · Pas de préférence · Assignée : <span class="ph">[nom]</span></span
+            >
+          </div>
+          <div class="box dash small">
+            Aucune demande ne correspond aux filtres. <u>Effacer les filtres</u>
+          </div>
+        </div>
+        <div class="d">
+          <p class="cap">Desktop 1280</p>
+          <div class="hdr">
+            <strong>Staff · LK CNI</strong
+            ><span class="nav"
+              ><span>Boîte</span><span>Chiffres</span><span>Services</span><span>Actualités</span
+              ><span>Utilisateurs (admin)</span></span
+            ><span>FR | EN · Déconnexion</span>
+          </div>
+          <div class="box gray small">
+            Filtres : Statut ▾ · Département ▾ · Urgence ▾ · Implantation ▾ · Assigné ▾ · Recherche
+          </div>
+          <table>
+            <tr>
+              <th>Réf.</th>
+              <th>Urgence</th>
+              <th>Statut</th>
+              <th>Service</th>
+              <th>Département</th>
+              <th>Client</th>
+              <th>Implantation</th>
+              <th>Assignée</th>
+              <th>Date</th>
+            </tr>
+            <tr>
+              <td class="ph">[REF-0007]</td>
+              <td>Urgente</td>
+              <td>Soumise</td>
+              <td>Transport de personnes et de biens</td>
+              <td>06</td>
+              <td>Organisation <span class="ph">[nom]</span></td>
+              <td>Lubumbashi</td>
+              <td>-</td>
+              <td class="ph">[date]</td>
+            </tr>
+            <tr>
+              <td class="ph">[REF-0005]</td>
+              <td>Élevée</td>
+              <td>En cours d'examen</td>
+              <td>Gestion de propriétés</td>
+              <td>02</td>
+              <td>Particulier</td>
+              <td>Pas de préférence</td>
+              <td class="ph">[nom]</td>
+              <td class="ph">[date]</td>
+            </tr>
+            <tr>
+              <td class="ph">[REF-0003]</td>
+              <td>Normale</td>
+              <td>Terminée</td>
+              <td>Service traiteur</td>
+              <td>07</td>
+              <td>Organisation <span class="ph">[nom]</span></td>
+              <td>Bunia</td>
+              <td class="ph">[nom]</td>
+              <td class="ph">[date]</td>
+            </tr>
+          </table>
+          <p class="small">
+            Pagination · chargement et erreur : mêmes états que le client (voir flux C).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ W9 STAFF REQUEST DETAIL ============ -->
+    <section class="screen" id="w9">
+      <h2>W9. Staff : détail de la demande / Staff request detail</h2>
+      <p class="note">
+        One screen: facts, actions, comments, history. Only allowed status transitions are offered.
+        Assign is for manager and admin; staff see the assignee read-only. Comments can be internal
+        or visible to the client (whether internal notes exist is Open). Terminal statuses are
+        read-only.
+      </p>
+      <div class="row">
+        <div class="m">
+          <p class="cap">Mobile 360</p>
+          <div class="hdr"><strong>Staff · LK CNI</strong> <span class="btn sec">☰</span></div>
+          <p class="small">‹ Boîte de réception</p>
+          <h3><span class="ph">[REF-0007]</span> Transport de personnes et de biens</h3>
+          <p><span class="tag">Urgente</span> <span class="tag">Soumise</span></p>
+          <div class="box small">
+            Client : Organisation · <span class="ph">[nom]</span><br />Contact :
+            <span class="ph">[nom, téléphone, e-mail]</span><br />Implantation préférée :
+            Lubumbashi<br />Lieu : <span class="ph">[ville, pays]</span><br />Besoin :
+            <span class="ph">[texte]</span><br />Pièces jointes : <span class="ph">[aucune]</span>
+          </div>
+          <div class="box">
+            <strong>Actions</strong><br />
+            Assigné à :
+            <div class="field">Choisir ▾ (manager, admin)</div>
+            Statut : <span class="btn">→ En cours d'examen</span
+            ><span class="btn sec">→ Refusée</span><span class="btn sec">→ Annulée</span>
+          </div>
+          <div class="box">
+            <strong>Commentaire</strong>
+            <div class="field" style="min-height: 50px"></div>
+            ( ) Interne &nbsp; ( ) Visible par le client<br /><span class="btn">Ajouter</span>
+          </div>
+          <h3>Historique</h3>
+          <ol class="hist small">
+            <li>Soumise par le client · <span class="ph">[date]</span></li>
+          </ol>
+          <div class="err small">
+            Cette demande a été modifiée par une autre personne. <u>Recharger</u>
+          </div>
+        </div>
+        <div class="d">
+          <p class="cap">Desktop 1280</p>
+          <div class="hdr">
+            <strong>Staff · LK CNI</strong
+            ><span class="nav"><span>Boîte</span><span>Chiffres</span></span
+            ><span>FR | EN · Déconnexion</span>
+          </div>
+          <div class="split">
+            <div>
+              <div class="box small">
+                <strong>Résumé</strong><br />Urgente · Soumise<br />Organisation
+                <span class="ph">[nom]</span><br />Lubumbashi<br />Département 06
+              </div>
+              <div class="box">
+                <strong>Actions</strong><br />Assigné à ▾<br /><span class="btn"
+                  >→ En cours d'examen</span
+                ><span class="btn sec">→ Refusée</span>
+              </div>
+            </div>
+            <div>
+              <div class="box">
+                <strong>Demande</strong>
+                <p class="small ph">[texte du besoin, lieu, contact, pièces jointes]</p>
+              </div>
+              <div class="box">
+                <strong>Commentaires et historique</strong>
+                <ol class="hist small">
+                  <li>Soumise · <span class="ph">[date]</span></li>
+                </ol>
+                <div class="field" style="min-height: 44px"></div>
+                ( ) Interne ( ) Visible par le client <span class="btn">Ajouter</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen">
+      <h2>Écrans non dessinés / Not drawn</h2>
+      <p class="note">
+        News list and article, About, legal pages, services and news management, counts, staff and
+        users management: described in <code>sitemap-and-navigation.md</code>; D3 builds simple
+        versions. Not in the D1 key-screen list.
+      </p>
+    </section>
+  </body>
+</html>

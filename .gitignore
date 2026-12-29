@@ -1,0 +1,32 @@
+node_modules
+dist
+.next
+coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment files: only the template is committed
+.env
+.env.*
+!.env.example
+
+# Local tooling
+.bob
+.DS_Store
+*.log
+
+# Package-manager and task caches
+.pnpm-store/
+.turbo/
+*.cache
+
+# IDE and editor state
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary and hosting metadata
+*.tmp
+*.temp
+.vercel/

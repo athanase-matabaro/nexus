@@ -1,0 +1,11 @@
+node_modules
+dist
+.next
+coverage
+pnpm-lock.yaml
+apps/api/drizzle
+.bob
+docs/.bob
+next-env.d.ts
+multiservice-platform-mvp-plan.md
+docs/decisions.md

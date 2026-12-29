@@ -1,0 +1,148 @@
+/*
+ * Design tokens (D2). Single source of truth for the visual language.
+ *
+ * To re-brand: change the two values in section 1 (and nothing else). Every tint,
+ * hover color and role below is derived from them with color-mix().
+ * `tokens.test.ts` recomputes WCAG contrast for all text and UI pairs from this file,
+ * so a bad brand swap fails the test instead of shipping unreadable text.
+ *
+ * Layers: 1 brand -> 2 derived palette -> 3 roles (what components use) -> scales.
+ * Components must use roles (section 3) and scales, never raw hex values.
+ * Breakpoints cannot be CSS variables; they live in `breakpoints.ts` (see below).
+ */
+
+:root {
+  /* 1. Brand colors (owner supplied; see docs/design/visual-direction.md) */
+  --brand-light: #a8d8ff; /* light blue */
+  --brand-deep: #5c0a24; /* deep burgundy (owner typed "5COA24"; read as #5C0A24) */
+
+  /* 2. Derived palette */
+  --brand-light-tint: color-mix(in srgb, var(--brand-light) 30%, #fff);
+  --brand-light-hover: color-mix(in srgb, var(--brand-light) 82%, #000);
+  --brand-deep-hover: color-mix(in srgb, var(--brand-deep) 76%, #000);
+  --brand-deep-tint: color-mix(in srgb, var(--brand-deep) 6%, #fff);
+
+  /* Neutrals: near-black with a faint burgundy cast, cool off-white surface */
+  --neutral-ink: #1e1418;
+  --neutral-ink-muted: #52474c;
+  --neutral-line: #d5dde5;
+  --neutral-line-strong: #6f7a84;
+  --neutral-surface: #f4f8fc;
+  --neutral-white: #fff;
+
+  /* 3. Roles */
+  --color-bg: var(--neutral-white);
+  --color-surface: var(--neutral-surface);
+  --color-surface-brand: var(--brand-light-tint);
+  --color-text: var(--neutral-ink);
+  --color-text-muted: var(--neutral-ink-muted);
+  --color-link: var(--brand-deep);
+  --color-link-hover: var(--brand-deep-hover);
+  --color-border: var(--neutral-line); /* decorative separators only */
+  --color-border-input: var(--neutral-line-strong); /* 3:1 against its background */
+  --color-focus: var(--brand-deep);
+
+  --color-primary-bg: var(--brand-deep);
+  --color-primary-fg: var(--neutral-white);
+  --color-primary-hover-bg: var(--brand-deep-hover);
+  --color-secondary-bg: var(--brand-light);
+  --color-secondary-fg: var(--brand-deep);
+  --color-secondary-hover-bg: var(--brand-light-hover);
+
+  /* Header and footer. The alternative direction swaps these (see end of file). */
+  --color-header-bg: var(--brand-light);
+  --color-header-fg: var(--brand-deep);
+  --color-header-hover-bg: var(--brand-light-hover);
+  --color-header-focus: var(--brand-deep);
+  --color-footer-bg: var(--brand-deep);
+  --color-footer-fg: var(--neutral-white);
+  --color-footer-focus: var(--brand-light);
+
+  /* Feedback and status tones. Text is always the -fg color on the -bg color. */
+  --tone-neutral-bg: #ecedf0;
+  --tone-neutral-fg: #3b3036;
+  --tone-info-bg: #d3ebff;
+  --tone-info-fg: #0b3d66;
+  --tone-warning-bg: #fff0cc;
+  --tone-warning-fg: #6b3f00;
+  --tone-success-bg: #ddf3e4;
+  --tone-success-fg: #14532d;
+  --tone-danger-bg: #fde4e1;
+  --tone-danger-fg: #8f1d17;
+  --tone-brand-bg: var(--brand-deep-tint);
+  --tone-brand-fg: var(--brand-deep);
+
+  /* Typography: system stack, no font download. Two weights only. */
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.12rem + 0.55vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.25rem + 1.1vw, 2rem);
+  --text-3xl: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
+  --measure: 68ch; /* comfortable line length for reading text */
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --gutter: var(--space-4);
+  --container-max: 72rem;
+  --target-min: 2.75rem; /* 44px minimum touch target */
+
+  /* Radii */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.875rem;
+  --radius-full: 999px;
+
+  /* Shadows: restrained, tinted with the ink color */
+  --shadow-sm: 0 1px 2px color-mix(in srgb, var(--neutral-ink) 12%, transparent);
+  --shadow-md: 0 4px 14px color-mix(in srgb, var(--neutral-ink) 14%, transparent);
+
+  /* Motion: short, ease-out; disabled under prefers-reduced-motion (base.css) */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Focus ring geometry */
+  --focus-width: 3px;
+  --focus-offset: 2px;
+}
+
+@media (min-width: 48em) {
+  :root {
+    --gutter: var(--space-5);
+  }
+}
+
+@media (min-width: 64em) {
+  :root {
+    --gutter: var(--space-6);
+  }
+}
+
+/*
+ * Alternative direction "deep": burgundy header, light-blue footer. Same brand colors,
+ * different application. Apply with data-direction="deep" on <html> or any wrapper.
+ */
+[data-direction='deep'] {
+  --color-header-bg: var(--brand-deep);
+  --color-header-fg: var(--neutral-white);
+  --color-header-hover-bg: var(--brand-deep-hover);
+  --color-header-focus: var(--brand-light);
+  --color-footer-bg: var(--brand-light);
+  --color-footer-fg: var(--brand-deep);
+  --color-footer-focus: var(--brand-deep);
+}

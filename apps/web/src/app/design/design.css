@@ -1,0 +1,70 @@
+/* Styles for the internal /design review page only (not loaded elsewhere). */
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 7rem;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.swatch__sample {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.swatch__label {
+  font-size: var(--text-sm);
+}
+
+.token-list {
+  display: grid;
+  gap: var(--space-2) var(--space-5);
+  grid-template-columns: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 48em) {
+  .token-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64em) {
+  .token-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.token-list code {
+  font-size: inherit;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.specimen-frame {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.specimen-frame .site-footer {
+  margin-top: 0;
+}
+
+.wordmark-sample {
+  display: inline-block;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+}
