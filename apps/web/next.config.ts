@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
   // that never hydrated (dead menu button). Allow private-network addresses (RFC 1918).
   // Production (`next start`) is unaffected.
   allowedDevOrigins: ['192.168.*.*', '10.*.*.*', '172.*.*.*', '*.local'],
+  transpilePackages: ['@msp/shared'],
 };
 
 export default nextConfig;
